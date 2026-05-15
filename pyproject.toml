@@ -1,0 +1,61 @@
+[build-system]
+requires = ["setuptools>=68", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "gutenberg2kindle"
+version = "0.1.0"
+description = "Send Project Gutenberg books to your Kindle in one step."
+readme = "README.md"
+requires-python = ">=3.10"
+license = { text = "MIT" }
+authors = [
+    { name = "Joseph McCarty", email = "josephmccarty@users.noreply.github.com" },
+]
+keywords = ["kindle", "gutenberg", "epub", "ebook", "smtp"]
+classifiers = [
+    "Development Status :: 4 - Beta",
+    "Environment :: Console",
+    "Intended Audience :: End Users/Desktop",
+    "License :: OSI Approved :: MIT License",
+    "Operating System :: OS Independent",
+    "Programming Language :: Python :: 3",
+    "Programming Language :: Python :: 3.10",
+    "Programming Language :: Python :: 3.11",
+    "Programming Language :: Python :: 3.12",
+    "Topic :: Communications :: Email",
+    "Topic :: Utilities",
+]
+dependencies = [
+    "requests>=2.31",
+    "click>=8.1",
+    "platformdirs>=4.0",
+    "tomli>=2.0; python_version<'3.11'",
+    "tomli-w>=1.0",
+]
+
+[project.urls]
+Homepage = "https://github.com/josephmccarty/gutenberg2kindle"
+Repository = "https://github.com/josephmccarty/gutenberg2kindle"
+Issues = "https://github.com/josephmccarty/gutenberg2kindle/issues"
+
+[project.optional-dependencies]
+dev = [
+    "pytest>=7.4",
+    "pytest-mock>=3.12",
+    "ruff>=0.1.0",
+]
+
+[project.scripts]
+gutenberg2kindle = "gutenberg2kindle.cli:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = "-q"
+
+[tool.ruff]
+line-length = 100
+target-version = "py310"

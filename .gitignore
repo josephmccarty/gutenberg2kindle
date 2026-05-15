@@ -1,0 +1,24 @@
+__pycache__/
+*.py[cod]
+*.egg-info/
+.eggs/
+build/
+dist/
+.venv/
+venv/
+.env
+.pytest_cache/
+.ruff_cache/
+*.epub
+
+# macOS
+.DS_Store
+
+# Defensive: never commit a real config (kept in ~/Library/Application Support/)
+config.toml
+*.local.toml
+
+# Editor backups
+*.bak
+*.swp
+*~
